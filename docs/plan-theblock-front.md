@@ -1,5 +1,7 @@
 # The Block frontend plan
 
+**Document role:** confirmed frontend product decisions and live phase context. Implementation architecture, file-level steps, and verification gates live in [plan-phase1.md](../plan-phase1.md), which is authoritative for how work should be performed.
+
 ## Goal
 
 Freeze the current interactive mockup as a reference, then wire the production buyer experience to the existing backend in small, testable phases. Production CSS, JavaScript, shared components, and dependency updates must not change the frozen demo.
@@ -115,7 +117,7 @@ The human reviewed and accepted the isolated reference. `/demo/` remains interac
 6. Extract a production `components/inventory/VehicleGrid.jsx` from the current mock implementation. It accepts rows and explicit callbacks/configuration, with no mock dataset, demo context, or HTTP calls.
    Add a mobile card renderer using the same records and callbacks. Keep data fetching, filtering and auction rules outside both renderers.
 7. Establish one production inventory data owner/cache for the current user/session. Inventory, details, later favorites, and compare should reuse records and accepted bid updates rather than independently downloading every vehicle.
-8. Add the smallest frontend test setup needed for date policy, field mapping, API behavior, and grid assertions. There is currently no frontend test runner. Do not add unrelated tooling.
+8. Add the smallest frontend test setup needed for date policy, field mapping, API behavior, and grid assertions. Vitest, Testing Library, and jsdom are the established dev-only setup; do not add unrelated tooling.
 
 ### Phase 1b. Inventory
 
@@ -216,17 +218,17 @@ Phase 0 updated `front-client/README.md` with The Block, run commands, snapshot 
 
 ## Todos and dependencies
 
-| ID                    | Todo                                                                                    | Prerequisites                             |
-| --------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------- |
-| freeze-demo           | Completed and human-reviewed on October 10, 2026                                        | None                                      |
-| production-foundation | Establishing buyer routes, API handling, data contracts, shared grid, and focused tests | freeze-demo                               |
-| wire-inventory        | Wiring inventory with stored-date visibility and default end-time ordering              | production-foundation                     |
-| wire-search           | Wiring existing search and sidebar filters to real inventory                            | wire-inventory                            |
-| wire-details          | Wiring direct vehicle details and real auction state                                    | production-foundation                     |
-| wire-bidding          | Wiring server-confirmed bidding and shared vehicle updates                              | wire-inventory, wire-search, wire-details |
-| wire-favorites        | Wiring favorites and removing its production Actions column                             | wire-bidding                              |
-| wire-compare          | Wiring comparison and removing its production Actions column                            | wire-favorites                            |
-| verify-document       | Verifying the complete experience and writing the detailed guide                        | wire-compare                              |
+| ID                    | Todo                                                                                  | Prerequisites                             |
+| --------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------- |
+| freeze-demo           | Completed and human-reviewed on October 10, 2026                                      | None                                      |
+| production-foundation | Completed: buyer routes, API handling, data contracts, shared grid, and focused tests | freeze-demo                               |
+| wire-inventory        | Completed: inventory with stored-date visibility and default end-time ordering        | production-foundation                     |
+| wire-search           | Completed: existing search and sidebar filters wired to real inventory                | wire-inventory                            |
+| wire-details          | Completed: direct vehicle details and real auction state                              | production-foundation                     |
+| wire-bidding          | Completed: server-confirmed bidding and shared vehicle updates                        | wire-inventory, wire-search, wire-details |
+| wire-favorites        | Pending Phase 2: favorites and production Actions-column removal                      | wire-bidding                              |
+| wire-compare          | Pending Phase 3: comparison and production Actions-column removal                     | wire-favorites                            |
+| verify-document       | Pending final verification and detailed repository guide                              | wire-compare                              |
 
 ## Limits and implementation considerations
 
