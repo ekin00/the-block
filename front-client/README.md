@@ -36,6 +36,7 @@ Production retains the existing dashboard during Phase 0. The reference at `/dem
 - `npm run preview` - Preview the production build locally
 - `npm run lint` - Lint the codebase using ESLint
 - `npm test` - Run production unit and component tests
+- `npm run check` - Run lint, tests, the production build, and demo-hosting tests
 - `node --test demo-hosting.test.js` - Check isolated demo routing and asset errors
 
 ## Production inventory, Phase 1b
